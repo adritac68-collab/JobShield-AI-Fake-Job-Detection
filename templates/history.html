@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detection History | JobShield AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🛡 JobShield AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/history">Detection History</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Detection History</h1>
+
+    <p>
+        View all previously analysed job and internship advertisements.
+    </p>
+
+    {% if records %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Prediction</th>
+                <th>Risk Score</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in records %}
+
+            <tr>
+                <td>{{ item.created_at }}</td>
+
+                <td>{{ item.title }}</td>
+
+                <td>{{ item.company or "Not provided" }}</td>
+
+                <td>{{ item.prediction }}</td>
+
+                <td>
+                    {{ "%.2f"|format(item.risk_score) }}%
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+    {% else %}
+
+        <div class="result-card">
+            <h2>No History Yet!</h2>
+
+            <p>
+                You haven't analysed any job advertisements.
+                Start by checking your first job listing.
+            </p>
+
+            <a href="/">Analyse a Job →</a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

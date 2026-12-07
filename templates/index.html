@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobShield AI | Smart Job Fraud Detection</title>
+
+    <meta name="description"
+          content="Protect your career with JobShield AI. Analyse job and internship advertisements using machine learning.">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav class="main-nav">
+
+    <a href="/" class="brand">
+        <span class="brand-icon">🛡</span>
+        JobShield <span>AI</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#analyze">Analyse Job</a>
+        <a href="/history">Detection History</a>
+    </div>
+
+    <a href="#analyze" class="nav-button">
+        Get Started →
+    </a>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            ✨ AI POWERED RECRUITMENT SAFETY
+        </div>
+
+        <h1>
+            Your Career Deserves
+            <span>Real Protection.</span>
+        </h1>
+
+        <p>
+            Don't let fake job advertisements put your
+            career at risk. Use artificial intelligence
+            to analyse suspicious job and internship
+            opportunities before you apply.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#analyze" class="primary-button">
+                Analyse a Job →
+            </a>
+
+            <a href="#features" class="secondary-button">
+                Explore Features
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+            <span>✓ AI-based analysis</span>
+            <span>✓ Instant results</span>
+            <span>✓ Scam awareness</span>
+        </div>
+
+    </div>
+
+
+    <!-- DECORATIVE SHIELD -->
+
+    <div class="hero-visual">
+
+        <div class="glow-circle"></div>
+
+        <div class="shield-card">
+
+            <div class="shield-symbol">🛡️</div>
+
+            <h2>Stay Protected</h2>
+
+            <p>
+                Your smart companion
+                against recruitment scams.
+            </p>
+
+            <div class="shield-status">
+                <span class="status-dot"></span>
+                Recruitment Safety Assistant
+            </div>
+
+        </div>
+
+        <div class="floating-card card-one">
+            🔍 Smart Detection
+        </div>
+
+        <div class="floating-card card-two">
+            ✨ AI Analysis
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE SECTION -->
+
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+
+        <span class="section-label">WHAT WE OFFER</span>
+
+        <h2>Smarter Protection. Safer Opportunities.</h2>
+
+        <p>
+            Everything you need to identify warning signs
+            in online job and internship advertisements.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon purple-icon">
+                🤖
+            </div>
+
+            <h3>AI-Powered Detection</h3>
+
+            <p>
+                Machine learning analyses job descriptions
+                and predicts whether an advertisement
+                may be fraudulent.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon blue-icon">
+                🔎
+            </div>
+
+            <h3>Suspicious Pattern Analysis</h3>
+
+            <p>
+                Identify warning signs such as registration
+                fees, unrealistic salaries and suspicious
+                recruitment language.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon pink-icon">
+                📊
+            </div>
+
+            <h3>Detailed Risk Assessment</h3>
+
+            <p>
+                View the model's prediction and risk score
+                to make more informed decisions about
+                job opportunities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANALYSIS FORM SECTION -->
+
+<section class="analysis-section" id="analyze">
+
+    <div class="section-heading">
+
+        <span class="section-label">START YOUR ANALYSIS</span>
+
+        <h2>Check Before You Apply.</h2>
+
+        <p>
+            Enter the advertisement details below.
+            Our machine learning model will analyse the listing.
+        </p>
+
+    </div>
+
+
+    <div class="analysis-card">
+
+        <div class="form-heading">
+
+            <div>
+                <h3>Job Advertisement Details</h3>
+
+                <p>
+                    Provide as much information as possible
+                    for a more informative assessment.
+                </p>
+            </div>
+
+            <span class="form-icon">🛡️</span>
+
+        </div>
+
+
+        <form action="/analyze"
+              method="POST"
+              class="analysis-form">
+
+            <div class="field">
+                <label>Job Title *</label>
+
+                <input type="text"
+                       name="title"
+                       placeholder="e.g. Software Developer Intern"
+                       required>
+            </div>
+
+
+            <div class="field">
+                <label>Company Name</label>
+
+                <input type="text"
+                       name="company"
+                       placeholder="Enter company name">
+            </div>
+
+
+            <div class="field">
+                <label>Company Website</label>
+
+                <input type="text"
+                       name="website"
+                       placeholder="https://company.com">
+            </div>
+
+
+            <div class="field">
+                <label>Job Location</label>
+
+                <input type="text"
+                       name="location"
+                       placeholder="Remote / Kolkata / Bangalore">
+            </div>
+
+
+            <div class="field">
+                <label>Employment Type</label>
+
+                <select name="employment_type">
+
+                    <option value="">Select Type</option>
+
+                    <option value="Internship">
+                        Internship
+                    </option>
+
+                    <option value="Full-time">
+                        Full-time
+                    </option>
+
+                    <option value="Part-time">
+                        Part-time
+                    </option>
+
+                    <option value="Contract">
+                        Contract
+                    </option>
+
+                </select>
+            </div>
+
+
+            <div class="field">
+                <label>Job Description *</label>
+
+                <textarea name="description"
+                          rows="5"
+                          placeholder="Paste the complete job description here..."
+                          required></textarea>
+            </div>
+
+
+            <div class="field">
+                <label>Requirements</label>
+
+                <textarea name="requirements"
+                          rows="4"
+                          placeholder="Enter skills and qualifications..."></textarea>
+            </div>
+
+
+            <div class="field">
+                <label>Salary & Benefits</label>
+
+                <textarea name="benefits"
+                          rows="4"
+                          placeholder="Enter salary, perks and benefits..."></textarea>
+            </div>
+
+
+            <div class="form-footer">
+
+                <p>
+                    🔒 Your submitted information is
+                    processed for automated analysis.
+                </p>
+
+                <button type="submit" class="analyze-button">
+                    🔍 Analyse Job Advertisement
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- SAFETY SECTION -->
+
+<section class="safety-section">
+
+    <div class="safety-content">
+
+        <div class="safety-icon">💜</div>
+
+        <div>
+            <h2>Think Before You Trust.</h2>
+
+            <p>
+                Always verify company details, official
+                websites and recruiter identities.
+                Never pay money to secure an employment
+                opportunity without independently
+                verifying its legitimacy.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        🛡 JobShield AI
+    </div>
+
+    <p>
+        Building safer career opportunities
+        through artificial intelligence.
+    </p>
+
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="/history">History</a>
+    </div>
+
+    <div class="copyright">
+        © 2026 JobShield AI. All rights reserved.
+    </div>
+
+</footer>
+
+
+</body>
+</html>
+
+

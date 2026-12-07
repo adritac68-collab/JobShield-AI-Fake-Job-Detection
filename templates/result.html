@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection History</title>
+    <link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>🛡 JobShield AI</h2>
+    <a href="/">Home</a>
+    <a href="/history">History</a>
+</nav>
+
+<div class="container">
+
+    <h1>Detection History</h1>
+
+    {% if records %}
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Prediction</th>
+            <th>Risk Score</th>
+        </tr>
+
+        {% for item in records %}
+        <tr>
+            <td>{{ item.created_at }}</td>
+            <td>{{ item.title }}</td>
+            <td>{{ item.company }}</td>
+            <td>{{ item.prediction }}</td>
+            <td>{{ "%.2f"|format(item.risk_score) }}%</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+        <p>No previous analyses found.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
